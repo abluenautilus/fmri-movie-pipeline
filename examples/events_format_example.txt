@@ -1,0 +1,41 @@
+One Small Step (TAIKO Studios, 2018) - event segmentation
+Times in m:ss.s and seconds. Starts at detected shot cuts are accurate to ~0.1 s; starts at dissolves/fades (marked ~) to ~1 s.
+Each event ends where the next begins. Total runtime ~7:40.
+
+PARTS (coarse grain)
+part	start	end	start_s	end_s	label
+I	0:00.0	1:45.5	0.00	105.50	Childhood dream
+II	1:45.5	2:07.0	105.50	127.00	Growing up
+III	2:07.0	3:39.8	127.00	219.75	College struggles
+IV	3:39.8	4:51.0	219.75	291.00	Loss
+V	4:51.0	6:25.5	291.00	385.50	Renewal
+VI	6:25.5	7:40.0	385.50	460.00	Climax
+
+EVENTS (fine grain)
+event	part	start	end	start_s	end_s	label	description
+1	I	0:00.0	0:17.0	0.00	16.96	Opening	Studio logos, city at dusk, title card
+2	I	0:17.0	0:24.4	16.96	24.38	Watches launch on TV	Little Luna in toy helmet watches a rocket launch
+3	I	0:24.4	0:46.0	24.38	46.00	Birthday: astronaut boots	Rocket cake; opens Dad's gift of astronaut boots (~0:41)
+4	I	0:46.0	1:02.0	46.00	62.00	Playing astronaut with Dad	Runs to Dad's shop at night; he puts a box on his head and plays along
+5	I	~1:02.0	1:40.0	62.00	100.00	Imaginary moon flight	Cardboard-box flight to the moon: takeoff 1:14, landing ~1:27, steps out 1:32
+6	I	~1:40.0	1:45.5	100.00	105.50	Bedtime	Dad tucks her in; fade to white
+7	II	~1:45.5	1:59.1	105.50	119.12	School-age morning	Breakfast with Dad; outgrown boots left on rack; Dad waves her off
+8	II	1:59.1	2:07.0	119.12	127.00	Walking into adulthood	Feet walking as years pass; arrives at college campus (2:03)
+9	III	2:07.0	2:15.9	127.00	135.92	Morning rush	Dad now grey; she grabs breakfast and rushes out
+10	III	2:15.9	2:29.9	135.92	149.92	Broken flip-flop, Dad fixes	In class; sandal breaks (2:18); Dad repairs it (2:26)
+11	III	2:29.9	2:36.0	149.92	155.96	Dinner & late study	Dinner together, then studying at night
+12	III	2:36.0	2:41.6	155.96	161.58	F grade, falls on track	Fails a test; falls on the track (2:38)
+13	III	2:41.6	3:08.7	161.58	188.71	Pulling away from Dad	Sulks at dinner, Dad repairs her shoe (2:49), she ignores breakfast (2:54), leaves dinner early (3:04)
+14	III	3:08.7	3:15.8	188.71	195.79	Mails application	Mails Astronaut Candidate Program application
+15	III	3:15.8	3:39.8	195.79	219.75	Rejection letter	Distracted in class; reply arrives (3:19); reads it, walks past Dad (3:21)
+16	IV	3:39.8	4:08.0	219.75	248.00	Comes home to empty house	Rainy day; kitchen dark, Dad's chair empty
+17	IV	~4:08.0	4:33.0	248.00	273.00	Funeral	At Dad's grave in a grey cemetery
+18	IV	~4:33.0	4:51.0	273.00	291.00	Grief	In bed in the dark; fade to black
+19	V	~4:51.0	5:27.5	291.00	327.50	Finds box of repaired shoes	Clears Dad's workshop; box of her old shoes (5:02)
+20	V	5:27.5	5:44.0	327.50	343.96	Remembering Dad	Sewing machine and photo; resolves to keep going (5:39)
+21	V	5:44.0	6:02.0	343.96	362.00	Montage: renewed effort	Pins poster, heads out (5:46), studies (5:53), helped up on track (5:56), graduates (5:59.6)
+22	V	~6:02.0	6:25.5	362.00	385.50	Acceptance letter	Letter arrives (6:10); reads it in tears (6:13)
+23	VI	~6:25.5	6:37.4	385.50	397.38	Launch & landing	Rocket launch, orbit, lunar touchdown (6:33)
+24	VI	6:37.4	6:51.0	397.38	411.04	First step on the moon	At hatch, her face (6:40), boot steps onto moon (6:48)
+25	VI	6:51.0	7:12.0	411.04	432.00	Flashback & final smile	Dad hugs little Luna; Earth rises (7:02); she smiles (7:05)
+26	VI	~7:12.0	7:40.0	432.00	460.00	Credits	End credits and studio logo

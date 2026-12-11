@@ -1,0 +1,12 @@
+# Whitelist: this folder also holds unrelated projects, so ignore everything except the movie pipeline.
+*
+!.gitignore
+!README.md
+!requirements.txt
+!oss_*.py
+!examples/
+!examples/**
+# machine-specific paths and local caches stay out
+oss_config_local.py
+__pycache__/
+*.pyc

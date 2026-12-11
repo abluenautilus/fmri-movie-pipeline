@@ -1,0 +1,9 @@
+numpy
+scipy
+nibabel
+pandas          # oss_clean_confounds.py only
+matplotlib
+pillow
+pyvista         # off-screen surface / mesh rendering
+# external programs: ffmpeg (video), ANTs (oss_subcortical.py, one-off atlas warp), FSL (Harvard-Oxford atlas),
+# FreeSurfer's fsaverage6 (cortical surface, HCP-MMP1 annotation)
