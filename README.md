@@ -48,21 +48,40 @@ python3 oss_isps_timecourse.py --tag ISPS6mm          # region curves + null -> 
 # 5. (optional) seed connectivity; seed = a region key from oss_isps_timecourse.REGIONS
 python3 oss_sbc.py --seed dprecuneus --tag PCV
 
-# 6. render frames. --lag -2: film second t shows brain volume t-2 (use the delay from step 3)
-python3 oss_render_brain_frames.py --mean "$D/group_task-onesmallstep_space-MNI152NLin2009cAsym_desc-ISPS6mm_bold.nii.gz" \
-    --nsubj "$D/group_task-onesmallstep_space-MNI152NLin2009cAsym_desc-nsubjectsISPS6mm_mask.nii.gz" \
-    --surface pial --cmap inferno --sequential --vmax 0.6 --thr-frac 0.5 --units isps --lag -2 \
-    --smooth-fwhm 0 --out-dir "$D/frames_pial"          # --smooth-fwhm 0 if the data were already smoothed in step 4
-python3 oss_render_subcortical_frames.py --isps ... --nsubj ... --lag -2 --vmax 0.5 --thr-frac 0.56 --out-dir "$D/frames_subcortical"
+# 6. render frames. --lag -2: film second t shows brain volume t-2 (use the delay from step 3).
+S=group_task-onesmallstep_space-MNI152NLin2009cAsym
+python3 oss_render_brain_frames.py --mean "$D/${S}_desc-ISPS6mm_bold.nii.gz" --nsubj "$D/${S}_desc-nsubjectsISPS6mm_mask.nii.gz" \
+    --cmap inferno --sequential --vmax 0.6 --thr-frac 0.5 --units isps --lag -2 \
+    --smooth-fwhm 0 --out-dir "$D/frames_inflated"      # --smooth-fwhm 0: the data were already smoothed in step 4
+python3 oss_render_brain_frames.py --mean "$D/${S}_desc-ISPS6mm_bold.nii.gz" --nsubj "$D/${S}_desc-nsubjectsISPS6mm_mask.nii.gz" \
+    --surface pial --zoom-out 1.1 --shift-down 0.06 --cmap inferno --sequential --vmax 0.6 --thr-frac 0.5 --units isps \
+    --lag -2 --smooth-fwhm 0 --out-dir "$D/frames_pial"
+python3 oss_render_subcortical_frames.py --isps "$D/${S}_desc-ISPS6mm_bold.nii.gz" --nsubj "$D/${S}_desc-nsubjectsISPS6mm_mask.nii.gz" \
+    --lag -2 --vmax 0.5 --thr-frac 0.56 --out-dir "$D/frames_subcortical"     # grey below 0.28 (= 0.56 x 0.5)
 
-# 7. emotion ratings and the movie
+# 7. emotion ratings and the movie (three brain rows: inflated, pial, hippocampus+amygdala)
 python3 oss_emotion_labels.py ratings.xlsx
-python3 oss_compose_movie.py --frames-dir "$D/frames_pial" --frames-dir2 "$D/frames_subcortical" \
-    --row-labels "pial surface" "hippocampus + amygdala" --timecourse "$D/isps_timecourse_ISPS6mm.tsv" \
-    --tc-regions cortex visual auditory dprecuneus vprecuneus hippocampus amygdala --emotion "$D/emotion_proportions.tsv"
+python3 oss_compose_movie.py --frames-dir "$D/frames_inflated" --frames-dir2 "$D/frames_pial" --frames-dir3 "$D/frames_subcortical" \
+    --params-dir "$D/frames_inflated" --row-labels "inflated surface" "pial surface" "hippocampus + amygdala" \
+    --row-notes "" "" "grey < 0.28 (95th pct of shuffled data)" --row-titles "" "" "ISPS colour scale (this row)" \
+    --timecourse "$D/isps_timecourse_ISPS6mm.tsv" --tc-regions cortex visual auditory dprecuneus vprecuneus hippocampus amygdala \
+    --emotion "$D/emotion_proportions.tsv" --cbar-subtitle "6 mm smoothed · chance ≈ 0.18 · grey < 0.30" \
+    --name-suffix _ISPS6mm
+
+# Variant: connectivity on top (render with a diverging map, one colour scale per row)
+python3 oss_render_brain_frames.py --mean "$D/${S}_desc-PCVsbc_bold.nii.gz" --nsubj "$D/${S}_desc-nsubjectsISPS6mm_mask.nii.gz" \
+    --surface pial --zoom-out 1.1 --shift-down 0.06 --cmap RdBu_r --vmax 0.40 --thr-frac 0.15 --units r --lag -2 \
+    --out-dir "$D/frames_pcv_pial"                      # grey below |r| 0.06
+python3 oss_compose_movie.py --frames-dir "$D/frames_pcv_pial" --frames-dir2 "$D/frames_pial" --frames-dir3 "$D/frames_subcortical" \
+    --params-dir "$D/frames_pial" --row-labels "PCV connectivity" "ISPS · pial surface" "hippocampus + amygdala" \
+    --row-notes "grey: |r| < 0.06 (shuffled 99th pct)" "" "grey < 0.28 (95th pct of shuffled data)" \
+    --row-titles "PCV seed r · 41 s sliding window" "" "ISPS colour scale (this row)" \
+    --timecourse "$D/isps_timecourse_ISPS6mm.tsv" --tc-regions cortex visual auditory dprecuneus vprecuneus hippocampus amygdala \
+    --emotion "$D/emotion_proportions.tsv" --name-suffix _PCV_ISPS
 ```
 
-Every script has `--help` and a docstring that explains its method. Run the render scripts with `--frames 0 1000`
+Check your setup first with `python3 oss_check_setup.py --data`. Every script has `--help` and a docstring that explains its method.
+Agents: read `CLAUDE.md` too (conventions, clocks, thresholds, gotchas). Run the render scripts with `--frames 0 1000`
 first to look at a few frames before rendering all of them.
 
 ## Choices worth knowing about
