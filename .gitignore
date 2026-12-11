@@ -2,6 +2,7 @@
 *
 !.gitignore
 !README.md
+!CLAUDE.md
 !requirements.txt
 !oss_*.py
 !examples/
